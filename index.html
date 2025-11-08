@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>قطاع عمليات وسط الرياض</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --text:#e6eef8;
+      --accent:#2dd4bf;
+      --muted:#98a8bf;
+      --font-sans: "Segoe UI", Tahoma, Arial, "Noto Sans", sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font-sans);
+      background:linear-gradient(180deg,var(--bg), #071122 70%);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* header nav */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 20px;
+      gap:12px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      position:sticky;
+      top:0;
+      z-index:50;
+    }
+    .brand{
+      font-weight:700;
+      font-size:18px;
+      letter-spacing:0.6px;
+    }
+    nav a{
+      color:var(--text);
+      text-decoration:none;
+      margin-left:16px;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:8px;
+    }
+    nav a:hover{ background: rgba(255,255,255,0.03) }
+
+    main{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:36px 20px;
+    }
+
+    /* central column */
+    .container{
+      width:100%;
+      max-width:980px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    /* 3D title */
+    .title-wrap{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+    }
+    .title{
+      font-size:48px;
+      font-weight:900;
+      text-align:center;
+      line-height:1;
+      color:var(--text);
+      position:relative;
+      transform:translateZ(0);
+      /* 3D effect via layered text-shadows */
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.6),
+        0 6px 0 rgba(0,0,0,0.25),
+        0 10px 30px rgba(0,0,0,0.6),
+        -6px -6px 12px rgba(60,130,150,0.08);
+      letter-spacing:1px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    /* sub-underline accent */
+    .title:after{
+      content:"";
+      display:block;
+      height:6px;
+      width:120px;
+      margin:12px auto 0;
+      border-radius:6px;
+      background:linear-gradient(90deg,var(--accent), rgba(45,212,191,0.35));
+      filter:drop-shadow(0 6px 14px rgba(45,212,191,0.06));
+    }
+
+    /* ad bar */
+    .ad-bar{
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:8px;
+      padding:10px 14px;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .ad-marquee{
+      white-space:nowrap;
+      display:inline-block;
+      animation:marq 18s linear infinite;
+      font-weight:700;
+      color:var(--accent);
+    }
+    @keyframes marq {
+      0% { transform:translateX(100%) }
+      100% { transform:translateX(-100%) }
+    }
+
+    /* quick links card */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .card h3{ margin:0 0 10px 0; color:var(--accent) }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:12px;
+    }
+    .link-btn{
+      background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.01));
+      padding:12px 14px;
+      border-radius:10px;
+      text-align:center;
+      font-weight:700;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .link-btn:active{ transform:translateY(1px) }
+
+    footer{
+      padding:12px 20px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* لوحة التميز page */
+    #showcase-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:12px;
+    }
+    .showcase-item{
+      background:var(--card);
+      border-radius:10px;
+      padding:8px;
+      text-align:center;
+      min-height:140px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+    }
+    .showcase-item img{ max-width:100%; max-height:120px; border-radius:8px; object-fit:cover }
+
+    /* login modal / admin */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(2,6,23,0.6);
+      z-index:120;
+    }
+    .modal.open{ display:flex }
+    .modal .panel{
+      background:linear-gradient(180deg,#081121, #05101a);
+      padding:18px;
+      border-radius:12px;
+      width:420px;
+      max-width:94%;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .field{ margin-bottom:10px; display:flex; flex-direction:column; gap:6px }
+    .field label{ font-size:13px; color:var(--muted) }
+    input[type="text"], input[type="password"], select, textarea{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.05);
+      color:var(--text);
+      padding:10px;
+      border-radius:8px;
+      outline:none;
+    }
+    .row{ display:flex; gap:8px }
+    .btn{
+      background:linear-gradient(90deg,var(--accent), rgba(45,212,191,0.7));
+      color:#022;
+      padding:10px 12px;
+      border-radius:8px;
+      font-weight:700;
+      border:none;
+      cursor:pointer;
+    }
+    .ghost{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--text) }
+
+    /* admin area layout */
+    .admin-grid{
+      display:grid;
+      grid-template-columns:250px 1fr;
+      gap:12px;
+      align-items:start;
+    }
+    .admin-nav{ display:flex; flex-direction:column; gap:8px }
+    .admin-nav button{
+      text-align:right;
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.03);
+      background:transparent;
+      color:var(--text);
+      cursor:pointer;
+    }
+
+    .small{ font-size:12px; color:var(--muted) }
+    .muted{ color:var(--muted) }
+    .mb{ margin-bottom:10px }
+
+    /* responsive */
+    @media (max-width:720px){
+      .title{ font-size:34px }
+      .admin-grid{ grid-template-columns:1fr }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">قطاع عمليات وسط الرياض</div>
+    <nav>
+      <a href="#/" id="nav-home">الصفحة الرئيسية</a>
+      <a href="#/showcase" id="nav-showcase">لوحة التميز</a>
+      <a href="#/admin" id="nav-admin">لوحة التحكم</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Home -->
+      <section id="page-home">
+        <div class="title-wrap">
+          <div class="title">قطاع عمليات وسط الرياض</div>
+        </div>
+
+        <div class="card ad-bar" style="align-items:center">
+          <div class="small muted">إعلانات</div>
+          <div style="flex:1; overflow:hidden">
+            <div id="adText" class="ad-marquee">لا توجد إعلانات حالياً — افتح لوحة التحكم لإدارة شريط الإعلانات</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>روابط سريعة</h3>
+          <div class="grid" id="quick-links">
+            <!-- dynamic buttons -->
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+      </section>
+
+      <!-- Showcase / لوحة التميز -->
+      <section id="page-showcase" style="display:none">
+        <div class="card">
+          <h3>لوحة التميز</h3>
+          <div id="showcase-grid" class="mb">
+            <!-- images inserted here -->
+          </div>
+          <div class="small muted">يمكن رفع صور لوحة التميز وإدارتها من لوحة التحكم.</div>
+        </div>
+      </section>
+
+      <!-- Admin / لوحة التحكم -->
+      <section id="page-admin" style="display:none">
+        <div class="card">
+          <h3>لوحة التحكم</h3>
+
+          <div class="admin-grid">
+            <div class="admin-nav">
+              <button data-tab="appearance">المظهر (ألوان/خطوط)</button>
+              <button data-tab="links">إدارة الروابط</button>
+              <button data-tab="ads">الإعلانات</button>
+              <button data-tab="showcase">لوحة التميز</button>
+              <button data-tab="account">الحساب و تسجيل الدخول</button>
+              <button data-tab="export">حفظ/استعادة</button>
+              <hr style="opacity:0.06"/>
+              <div class="small muted">الحالة: <span id="admin-status">غير مسجل</span></div>
+              <div class="small muted">مستخدم افتراضي: admin</div>
+            </div>
+
+            <div style="min-height:240px;">
+              <!-- TABS -->
+              <div id="tab-appearance" class="tab" style="display:none">
+                <div class="field">
+                  <label>لون الخلفية الرئيسي</label>
+                  <input type="color" id="inp-bg" value="#0f1724">
+                </div>
+                <div class="field">
+                  <label>لون التمييز (Accent)</label>
+                  <input type="color" id="inp-accent" value="#2dd4bf">
+                </div>
+                <div class="field">
+                  <label>لون النص الرئيسي</label>
+                  <input type="color" id="inp-text" value="#e6eef8">
+                </div>
+                <div class="field">
+                  <label>اختيار خط (نسبي على النظام)</label>
+                  <select id="inp-font">
+                    <option value='"Segoe UI", Tahoma, Arial, "Noto Sans", sans-serif'>System UI</option>
+                    <option value='Georgia, "Times New Roman", serif'>Serif - Georgia</option>
+                    <option value='"Courier New", Courier, monospace'>Monospace</option>
+                  </select>
+                </div>
+                <div class="row">
+                  <button class="btn" id="save-appearance">حفظ المظهر</button>
+                  <button class="ghost" id="reset-appearance">استعادة الافتراضي</button>
+                </div>
+              </div>
+
+              <div id="tab-links" class="tab" style="display:none">
+                <div class="field">
+                  <label>اضف رابط جديد (الاسم يظهر في الواجهة)</label>
+                  <input type="text" id="new-link-title" placeholder="مثال: حجز الاجازات">
+                </div>
+                <div class="field">
+                  <label>رابط / موجه (يمكن تركه # لعمل زر داخلي)</label>
+                  <input type="text" id="new-link-url" placeholder="#">
+                </div>
+                <div class="row mb">
+                  <button class="btn" id="add-link">اضف الرابط</button>
+                </div>
+
+                <div class="field">
+                  <label>قائمة الروابط الحالية</label>
+                  <div id="links-list"></div>
+                </div>
+                <div class="small muted">يمكن تعديل أو حذف أي رابط من هنا.</div>
+              </div>
+
+              <div id="tab-ads" class="tab" style="display:none">
+                <div class="field">
+                  <label>نص شريط الإعلانات</label>
+                  <input type="text" id="ads-text" placeholder="ضع نص الإعلان هنا">
+                </div>
+                <div class="row">
+                  <button class="btn" id="save-ads">حفظ الإعلان</button>
+                  <button class="ghost" id="clear-ads">مسح الإعلان</button>
+                </div>
+                <div class="field">
+                  <label>خيارات العرض</label>
+                  <select id="ads-mode">
+                    <option value="marquee">شريط متحرك</option>
+                    <option value="static">نص ثابت</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="tab-showcase" class="tab" style="display:none">
+                <div class="field">
+                  <label>ارفع صور لوحة التميز (يمكن رفع عدة صور واحدة تلو الأخرى)</label>
+                  <input type="file" id="showcase-file" accept="image/*">
+                </div>
+                <div class="row mb">
+                  <button class="btn" id="upload-showcase">رفع الصورة</button>
+                </div>
+                <div class="field">
+                  <label>الصور الحالية</label>
+                  <div id="showcase-list" class="small muted"></div>
+                </div>
+              </div>
+
+              <div id="tab-account" class="tab" style="display:none">
+                <div class="field">
+                  <label>تسجيل الدخول كمسؤول</label>
+                  <input type="text" id="login-user" placeholder="اسم المستخدم">
+                </div>
+                <div class="field">
+                  <input type="password" id="login-pass" placeholder="كلمة المرور">
+                </div>
+                <div class="row mb">
+                  <button class="btn" id="btn-login">تسجيل الدخول</button>
+                  <button class="ghost" id="btn-logout">تسجيل الخروج</button>
+                </div>
+
+                <hr style="opacity:0.06"/>
+
+                <div class="field">
+                  <label>تغيير بيانات الدخول (مطلوب تسجيل دخول فعّال)</label>
+                  <input type="text" id="chg-user" placeholder="اسم مستخدم جديد">
+                  <input type="password" id="chg-pass" placeholder="كلمة مرور جديدة">
+                </div>
+                <div class="row">
+                  <button class="btn" id="change-cred">تحديث اسم المستخدم/كلمة المرور</button>
+                </div>
+
+                <div class="small muted mt">ملاحظة: بيانات الدخول محفوظة في المتصفح (localStorage). للحماية الحقيقية يلزم خادم.</div>
+              </div>
+
+              <div id="tab-export" class="tab" style="display:none">
+                <div class="field">
+                  <label>نسخ احتياطي - تنزيل الإعدادات (JSON)</label>
+                  <button class="btn" id="export-json">تنزيل النسخة</button>
+                </div>
+                <div class="field">
+                  <label>استعادة من ملف JSON</label>
+                  <input type="file" id="import-file" accept="application/json">
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>منصة قطاع عمليات وسط الرياض</footer>
+
+  <!-- Login modal -->
+  <div id="modal-login" class="modal">
+    <div class="panel">
+      <h3 style="margin-top:0">دخول المشرف</h3>
+      <div class="field"><label>اسم المستخدم</label><input id="m-user" type="text" value=""></div>
+      <div class="field"><label>كلمة المرور</label><input id="m-pass" type="password" value=""></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px">
+        <button class="ghost" id="m-cancel">إلغاء</button>
+        <button class="btn" id="m-login">دخول</button>
+      </div>
+      <div id="m-msg" class="small muted" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+<script>
+/* ====== Data model / defaults ====== */
+const DEFAULTS = {
+  appearance: {
+    bg: '#0f1724',
+    accent: '#2dd4bf',
+    text: '#e6eef8',
+    font: '"Segoe UI", Tahoma, Arial, "Noto Sans", sans-serif'
+  },
+  links: [
+    {title: 'حجز الاجازات', url:'#'},
+    {title: 'التشيك اليومي', url:'#'},
+    {title: 'تبديل المناوبات', url:'#'},
+    {title: 'الاقتراحات', url:'#'}
+  ],
+  ads: { text: 'لا توجد إعلانات حالياً — افتح لوحة التحكم لإدارة شريط الإعلانات', mode:'marquee' },
+  showcase: [], // array of data-urls
+  auth: { user: 'admin', passHash: null } // passHash will be set to simple btoa of password by default
+};
+
+const STORAGE_KEY = 'ops-wa-center';
+let state = loadState();
+
+/* helper: simple hash (not secure) */
+function simpleHash(s){ return btoa(unescape(encodeURIComponent(s))).slice(0,64) }
+
+/* initialize defaults if first time */
+function initDefaults(){
+  if(!state){
+    DEFAULTS.auth.passHash = simpleHash('admin123'); // default password admin123
+    state = DEFAULTS;
+    saveState();
+  } else {
+    // ensure some keys present
+    if(!state.appearance) state.appearance = DEFAULTS.appearance;
+    if(!state.links) state.links = DEFAULTS.links;
+    if(!state.ads) state.ads = DEFAULTS.ads;
+    if(!state.showcase) state.showcase = [];
+    if(!state.auth) {
+      state.auth = { user:'admin', passHash: simpleHash('admin123') };
+      saveState();
+    }
+  }
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ console.error(e); return null }
+}
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+/* apply appearance to CSS variables */
+function applyAppearance(){
+  const app = state.appearance;
+  if(!app) return;
+  document.documentElement.style.setProperty('--bg', app.bg);
+  document.documentElement.style.setProperty('--accent', app.accent);
+  document.documentElement.style.setProperty('--text', app.text);
+  document.documentElement.style.setProperty('--font-sans', app.font);
+}
+
+/* render quick links */
+function renderLinks(){
+  const cont = document.getElementById('quick-links');
+  cont.innerHTML = '';
+  state.links.forEach((l, idx) => {
+    const btn = document.createElement('div');
+    btn.className = 'link-btn';
+    btn.textContent = l.title;
+    btn.onclick = ()=> {
+      if(l.url && l.url !== '#') window.open(l.url, '_blank');
+      else alert('هذا زر داخلي: '+l.title);
+    };
+    cont.appendChild(btn);
+  });
+}
+
+/* render ad */
+function renderAd(){
+  const el = document.getElementById('adText');
+  el.textContent = state.ads.text || '';
+  const mode = state.ads.mode || 'marquee';
+  if(mode === 'static') el.style.animation = 'none';
+  else el.style.animation = '';
+}
+
+/* render showcase */
+function renderShowcase(){
+  const grid = document.getElementById('showcase-grid');
+  grid.innerHTML = '';
+  if(!state.showcase || state.showcase.length === 0){
+    const p = document.createElement('div');
+    p.className = 'small muted';
+    p.textContent = 'لا توجد صور في لوحة التميز حالياً.';
+    grid.appendChild(p);
+    return;
+  }
+  state.showcase.forEach((dataUrl, i)=>{
+    const item = document.createElement('div');
+    item.className = 'showcase-item';
+    const img = document.createElement('img');
+    img.src = dataUrl;
+    item.appendChild(img);
+    const del = document.createElement('button');
+    del.className = 'ghost small';
+    del.textContent = 'حذف';
+    del.onclick = ()=> {
+      if(!confirm('حذف هذه الصورة؟')) return;
+      state.showcase.splice(i,1);
+      saveState(); renderShowcase(); renderShowcaseList();
+    };
+    item.appendChild(del);
+    grid.appendChild(item);
+  });
+}
+
+/* admin helpers */
+function renderLinksList(){
+  const wrap = document.getElementById('links-list');
+  wrap.innerHTML = '';
+  state.links.forEach((l, idx)=>{
+    const row = document.createElement('div');
+    row.style.display='flex';
+    row.style.gap='8px';
+    row.style.alignItems='center';
+    row.style.marginBottom='6px';
+    row.innerHTML = `<div style="flex:1; text-align:right">${idx+1}. <strong>${l.title}</strong> — <span style="color:var(--muted)">${l.url}</span></div>`;
+    const edit = document.createElement('button'); edit.className='ghost small'; edit.textContent='تعديل';
+    const del = document.createElement('button'); del.className='ghost small'; del.textContent='حذف';
+    edit.onclick = ()=> {
+      const t = prompt('اسم الرابط', l.title); if(t==null) return;
+      const u = prompt('الرابط (URL)', l.url); if(u==null) return;
+      state.links[idx] = { title: t, url: u };
+      saveState(); renderLinks(); renderLinksList();
+    };
+    del.onclick = ()=> {
+      if(!confirm('حذف الرابط؟')) return;
+      state.links.splice(idx,1); saveState(); renderLinks(); renderLinksList();
+    };
+    row.appendChild(edit); row.appendChild(del);
+    wrap.appendChild(row);
+  });
+}
+
+/* showcase list for admin */
+function renderShowcaseList(){
+  const wrap = document.getElementById('showcase-list');
+  wrap.innerHTML = '';
+  if(!state.showcase || state.showcase.length===0){ wrap.textContent = 'لا توجد صور.'; return; }
+  state.showcase.forEach((d, i)=>{
+    const el = document.createElement('div');
+    el.style.display='flex'; el.style.justifyContent='space-between'; el.style.alignItems='center';
+    el.style.marginBottom='6px';
+    const left = document.createElement('div'); left.innerHTML = (i+1)+'. صورة';
+    const btns = document.createElement('div');
+    const del = document.createElement('button'); del.className='ghost small'; del.textContent='حذف';
+    del.onclick = ()=> { if(confirm('حذف الصورة؟')){ state.showcase.splice(i,1); saveState(); renderShowcase(); renderShowcaseList(); } };
+    btns.appendChild(del);
+    el.appendChild(left); el.appendChild(btns);
+    wrap.appendChild(el);
+  });
+}
+
+/* admin auth */
+let isAdmin = false;
+function checkAuth(){
+  const s = state.auth;
+  if(!s) return false;
+  return isAdmin;
+}
+function loginAdmin(u,p){
+  if(!u || !p) return false;
+  const ok = (u === state.auth.user && simpleHash(p) === state.auth.passHash);
+  if(ok) { isAdmin = true; document.getElementById('admin-status').textContent = 'مسجّل'; } 
+  else { isAdmin=false; }
+  renderAdminStatus();
+  return ok;
+}
+function logoutAdmin(){
+  isAdmin=false;
+  renderAdminStatus();
+}
+
+/* UI wiring */
+function wireUI(){
+  // init defaults if needed
+  initDefaults();
+  applyAppearance();
+  renderLinks();
+  renderAd();
+  renderShowcase();
+
+  // navigation
+  function showPage(name){
+    document.getElementById('page-home').style.display = name==='home' ? '' : 'none';
+    document.getElementById('page-showcase').style.display = name==='showcase' ? '' : 'none';
+    document.getElementById('page-admin').style.display = name==='admin' ? '' : 'none';
+    location.hash = name==='home' ? '#/' : '#/'+name;
+  }
+  // load hash
+  const hash = location.hash.replace('#/','') || 'home';
+  showPage(hash);
+
+  window.addEventListener('hashchange', ()=>{
+    const h = location.hash.replace('#/','') || 'home';
+    showPage(h);
+  });
+
+  // nav links hook - already have anchors
+
+  // admin nav tabs
+  document.querySelectorAll('.admin-nav button').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      const tab = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab').forEach(t=> t.style.display='none');
+      document.getElementById('tab-'+tab).style.display = '';
+    });
+  });
+
+  // appearance controls
+  document.getElementById('inp-bg').value = state.appearance.bg || DEFAULTS.appearance.bg;
+  document.getElementById('inp-accent').value = state.appearance.accent || DEFAULTS.appearance.accent;
+  document.getElementById('inp-text').value = state.appearance.text || DEFAULTS.appearance.text;
+  document.getElementById('inp-font').value = state.appearance.font || DEFAULTS.appearance.font;
+
+  document.getElementById('save-appearance').onclick = ()=>{
+    state.appearance.bg = document.getElementById('inp-bg').value;
+    state.appearance.accent = document.getElementById('inp-accent').value;
+    state.appearance.text = document.getElementById('inp-text').value;
+    state.appearance.font = document.getElementById('inp-font').value;
+    saveState(); applyAppearance();
+    alert('تم حفظ المظهر');
+  };
+  document.getElementById('reset-appearance').onclick = ()=>{
+    state.appearance = DEFAULTS.appearance;
+    saveState(); applyAppearance(); location.reload();
+  };
+
+  // links management
+  document.getElementById('add-link').onclick = ()=>{
+    const t = document.getElementById('new-link-title').value.trim();
+    const u = document.getElementById('new-link-url').value.trim() || '#';
+    if(!t){ alert('أدخل اسم الرابط'); return; }
+    state.links.push({ title: t, url: u });
+    saveState(); renderLinks(); renderLinksList();
+    document.getElementById('new-link-title').value=''; document.getElementById('new-link-url').value='';
+  };
+  renderLinksList();
+
+  // ads
+  document.getElementById('ads-text').value = state.ads.text || '';
+  document.getElementById('ads-mode').value = state.ads.mode || 'marquee';
+  document.getElementById('save-ads').onclick = ()=>{
+    state.ads.text = document.getElementById('ads-text').value || '';
+    state.ads.mode = document.getElementById('ads-mode').value;
+    saveState(); renderAd();
+    alert('تم حفظ الإعلان');
+  };
+  document.getElementById('clear-ads').onclick = ()=> {
+    if(!confirm('مسح نص الإعلان؟')) return;
+    state.ads.text = DEFAULTS.ads.text;
+    saveState(); renderAd(); document.getElementById('ads-text').value = state.ads.text;
+  };
+
+  // showcase upload
+  document.getElementById('upload-showcase').onclick = ()=>{
+    const f = document.getElementById('showcase-file').files[0];
+    if(!f){ alert('اختر صورة'); return; }
+    const reader = new FileReader();
+    reader.onload = function(e){
+      state.showcase.push(e.target.result);
+      saveState(); renderShowcase(); renderShowcaseList();
+      alert('تم رفع الصورة');
+      document.getElementById('showcase-file').value = '';
+    };
+    reader.readAsDataURL(f);
+  };
+  renderShowcaseList();
+
+  // auth
+  document.getElementById('btn-login').onclick = ()=>{
+    const u = document.getElementById('login-user').value.trim();
+    const p = document.getElementById('login-pass').value;
+    if(!loginAdmin(u,p)){ alert('فشل تسجيل الدخول'); }
+    else { alert('تم تسجيل الدخول'); }
+  };
+  document.getElementById('btn-logout').onclick = ()=>{
+    logoutAdmin(); alert('تم تسجيل الخروج');
+  };
+
+  // modal quick-login when user navigates to admin page first time
+  document.getElementById('nav-admin').addEventListener('click', (e)=>{
+    // open admin page but require login to use controls
+    // simply open page; user can login via panel
+  });
+
+  // change credentials
+  document.getElementById('change-cred').onclick = ()=>{
+    if(!isAdmin){ alert('يجب تسجيل الدخول كمسؤول لتغيير بيانات الدخول'); return; }
+    const nu = document.getElementById('chg-user').value.trim();
+    const np = document.getElementById('chg-pass').value;
+    if(!nu || !np){ alert('أدخل اسم مستخدم و كلمة مرور جديدة'); return; }
+    state.auth.user = nu;
+    state.auth.passHash = simpleHash(np);
+    saveState();
+    alert('تم تحديث بيانات الدخول');
+    document.getElementById('chg-user').value=''; document.getElementById('chg-pass').value='';
+  };
+
+  // modal login (global)
+  document.getElementById('m-login').onclick = ()=>{
+    const u = document.getElementById('m-user').value;
+    const p = document.getElementById('m-pass').value;
+    if(loginAdmin(u,p)){ document.getElementById('modal-login').classList.remove('open'); document.getElementById('m-msg').textContent=''; }
+    else document.getElementById('m-msg').textContent = 'بيانات غير صحيحة';
+  };
+  document.getElementById('m-cancel').onclick = ()=> document.getElementById('modal-login').classList.remove('open');
+
+  // export/import
+  document.getElementById('export-json').onclick = ()=>{
+    const data = JSON.stringify(state, null, 2);
+    const blob = new Blob([data], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'ops-wa-center-backup.json'; a.click();
+    URL.revokeObjectURL(url);
+  };
+  document.getElementById('import-file').onchange = (e)=>{
+    const f = e.target.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = (ev)=> {
+      try{
+        const imported = JSON.parse(ev.target.result);
+        if(confirm('استبدال الإعدادات الحالية بالملف المستورد؟')) {
+          state = imported; saveState(); applyAppearance(); renderLinks(); renderAd(); renderShowcase(); renderLinksList(); renderShowcaseList();
+          alert('تم الاستيراد');
+        }
+      }catch(err){ alert('ملف غير صالح') }
+    };
+    r.readAsText(f);
+  };
+
+  // show admin status
+  renderAdminStatus();
+
+  // footer small tasks
+  document.querySelectorAll('[id^="nav-"]').forEach(a=>{
+    a.addEventListener('click', ()=> {
+      // update header active state if desired
+    });
+  });
+
+  // initial values
+  document.getElementById('ads-text').value = state.ads.text;
+  document.getElementById('ads-mode').value = state.ads.mode || 'marquee';
+}
+
+/* admin status render */
+function renderAdminStatus(){
+  document.getElementById('admin-status').textContent = isAdmin ? 'مسجّل' : 'غير مسجل';
+}
+
+/* run */
+document.addEventListener('DOMContentLoaded', ()=> {
+  wireUI();
+});
+</script>
+
+</body>
+</html>
